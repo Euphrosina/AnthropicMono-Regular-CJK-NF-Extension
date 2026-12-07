@@ -1,10 +1,10 @@
 # AnthropicMono-Regular-CJK-NF-Extension
 
-> In one breath: we gave Anthropic Mono, a little house that only knew Latin letters, Chinese characters, kana, Hangul syllables and more than ten thousand Nerd Font icons. The Latin skeleton was left exactly as it was. CJK takes two cells, an icon takes one, and no column in your terminal has to shove its neighbour.
+> In one breath: we gave Anthropic Mono, a little house that only knew Latin letters, Chinese characters, kana, Hangul syllables, more than ten thousand Nerd Font icons, and one extra page of programming ligatures that only turns while you write code. The Latin skeleton is untouched. CJK takes two cells, an icon takes one, `=>` quietly turns into an arrow, and still no column has to shove its neighbour.
 
 [中文版](./README.md) · [English version](./README.en.md)
 
-[![version 1.1.0](https://img.shields.io/badge/version-1.1.0-2f6f4f?style=flat-square)](./README.en.md#specifications) [![55,958 glyphs](https://img.shields.io/badge/glyphs-55%2C958-3b6ea5?style=flat-square)](./README.en.md#how-many-characters-it-knows) [![10,379 NF icons](https://img.shields.io/badge/NF%20icons-10%2C379-d98b2b?style=flat-square)](./README.en.md#ten-thousand-three-hundred-and-seventy-nine-little-icons) [![UPM 2000](https://img.shields.io/badge/UPM-2000-6a5acd?style=flat-square)](./README.en.md#specifications) [![fixed pitch](https://img.shields.io/badge/pitch-fixed-2f6f4f?style=flat-square)](./README.en.md#the-small-matter-of-being-monospaced) [![license OFL 1.1 + upstream](https://img.shields.io/badge/license-OFL%201.1%20%2B%20upstream-orange?style=flat-square)](./FONT-NOTICES.md) [![GitHub stars](https://img.shields.io/github/stars/Euphrosina/AnthropicMono-Regular-CJK-NF-Extension?style=flat-square)](https://github.com/Euphrosina/AnthropicMono-Regular-CJK-NF-Extension/stargazers)
+[![version 1.2.0](https://img.shields.io/badge/version-1.2.0-2f6f4f?style=flat-square)](./README.en.md#specifications) [![56,081 glyphs](https://img.shields.io/badge/glyphs-56%2C081-3b6ea5?style=flat-square)](./README.en.md#how-many-characters-it-knows) [![programming ligatures](https://img.shields.io/badge/ligatures-calt%20%2B%20liga-c678dd?style=flat-square)](./README.en.md#the-page-of-programming-ligatures) [![10,379 NF icons](https://img.shields.io/badge/NF%20icons-10%2C379-d98b2b?style=flat-square)](./README.en.md#ten-thousand-three-hundred-and-seventy-nine-little-icons) [![UPM 2000](https://img.shields.io/badge/UPM-2000-6a5acd?style=flat-square)](./README.en.md#specifications) [![fixed pitch](https://img.shields.io/badge/pitch-fixed-2f6f4f?style=flat-square)](./README.en.md#the-small-matter-of-being-monospaced) [![license OFL 1.1 + upstream](https://img.shields.io/badge/license-OFL%201.1%20%2B%20upstream-orange?style=flat-square)](./FONT-NOTICES.md) [![GitHub stars](https://img.shields.io/github/stars/Euphrosina/AnthropicMono-Regular-CJK-NF-Extension?style=flat-square)](https://github.com/Euphrosina/AnthropicMono-Regular-CJK-NF-Extension/stargazers)
 
 ![Repository banner: on a dark ground the left side carries the family name, weight, version and license, while the right side holds a single 永 enlarged past three fifths of the canvas, with a line of Chinese, Hangul, Extension A and halfwidth kana beneath it](./specimens/banner-full-2x1.png)
 
@@ -12,15 +12,15 @@
 
 GitHub's own documentation suggests that a README should answer, in order, what a project does, why it is useful, how to begin, where to get help and who maintains it. We follow that order, at a gentle walking pace.
 
-**What it does.** It turns a monospaced Latin font into a static font that can write Latin, Chinese, Japanese kana, Hangul syllables and Nerd Font icons in the same terminal line. All 603 original Anthropic Mono codepoints are untouched, down to the last dot. The newcomers take their seats by the grid: narrow ones in one cell, CJK in two, none of them stepping half a pace too far.
+**What it does.** It turns a monospaced Latin font into a static font that can write Latin, Chinese, Japanese kana, Hangul syllables and Nerd Font icons in the same terminal line. All 603 original Anthropic Mono codepoints are untouched, down to the last dot. The newcomers take their seats by the grid: narrow ones in one cell, CJK in two, none of them stepping half a pace too far. A third build also brings in Maple's programming ligatures, so `=>`, `!==` and `->` join hands without claiming a single extra cell.
 
 **Why it is useful.** Terminals fear two things above all: a Chinese character falling into a tofu box, and a line where CJK suddenly grows wider than the letters before it, so every column after it leans sideways. This font ties Latin, CJK, Hangul and icons to one `unitsPerEm`. One cell is 1220, two cells are 2440, and both `post.isFixedPitch` and the Panose proportion hold up a small sign reading "I am monospaced". A Chinese comment beside `git status` can therefore stand on the same invisible vertical line as the English above it.
 
-**Who it is for.** People who write terminal themes, people who dress up their prompt, people who slip a Chinese line into their code, or people who simply want the little file icons in `ls` to stop being hollow squares. It is a font file, not an npm package, and it asks for no build step.
+**Who it is for.** People who write terminal themes, people who dress up their prompt, people who slip a Chinese line into their code, people who like `=>` to become a small arrow, or people who simply want the little file icons in `ls` to stop being hollow squares. It is a font file, not an npm package, and it asks for no build step.
 
 ## A first look
 
-Nine specimens, laid out one by one according to the [type specimen rules](./SPECIMENS.md). Five styles, light-on-dark and dark-on-light both checked; the fixed-background ones carry a reversed block inside the same image. Every character in those pictures, including the labels and the page numbers, was set in the very font being shown. No second typeface was smuggled in to hold the scene up.
+Eleven images, laid out one by one according to the [type specimen rules](./SPECIMENS.md): nine regular specimens in five styles, light-on-dark and dark-on-light both checked, plus two ligature comparison sheets with the same sequences set side by side, off on the left and on on the right. The fixed-background ones carry a reversed block inside the same image. Every character in those pictures, including the labels and the page numbers, was set in the very font being shown. No second typeface was smuggled in to hold the scene up.
 
 ![Code editor specimen: dark ground, five syntax colours, a three-cell gutter, an ambiguous-glyph strip, a size ladder, a light reversed block, real code and a detail close-up](./specimens/specimen-nf-code-editor.png)
 
@@ -38,6 +38,10 @@ Nine specimens, laid out one by one according to the [type specimen rules](./SPE
 
 ![Minimal square specimen, dark: the same content, checking small type and enlarged outlines against a dark ground](./specimens/specimen-full-minimal-dark.png)
 
+![Ligature comparison, dark: code editor style, left column calt OFF glyph by glyph, right column calt ON ligated, twenty-four sequences aligned line by line, with a light reversed block at the end](./specimens/specimen-lig-comparison-dark.png)
+
+![Ligature comparison, light: Swiss grid with a single vermilion accent, the same content checking dark-on-light and reversed type](./specimens/specimen-lig-comparison-light.png)
+
 Which block, which patch of white space, which label size: all of it is written down in [SPECIMENS.md](./SPECIMENS.md). Every image uses a relative path, so a fork, another branch or a local `git clone` keeps the pictures where they belong.
 
 ## Taking it home
@@ -50,11 +54,12 @@ cd AnthropicMono-Regular-CJK-NF-Extension
 ls -lh *.ttf
 ```
 
-Two `.ttf` files, about 47 MB together:
+Three `.ttf` files, about 73 MB together:
 
 ```text
-AnthropicMono-Regular-CJK-NF.ttf       20M
-AnthropicMono-Regular-CJK-NF-Full.ttf  26M
+AnthropicMono-Regular-CJK-NF.ttf           20M
+AnthropicMono-Regular-CJK-NF-Full.ttf      26M
+AnthropicMono-Regular-CJK-NF-Full-Lig.ttf  26M
 ```
 
 Then install by system:
@@ -63,10 +68,10 @@ Then install by system:
 - **Windows**: right-click the `.ttf` and choose Install for all users, or drag it into `C:\Windows\Fonts`.
 - **Linux**: put it in `~/.local/share/fonts/`, then run `fc-cache -fv`.
 
-Set your terminal font to `Anthropic Mono CJK NF` or `Anthropic Mono CJK NF Full`. If an app still shows the old outlines, close it and open it again; font caches occasionally need a gentle tap.
+Set your terminal font to `Anthropic Mono CJK NF`, `Anthropic Mono CJK NF Full`, or `Anthropic Mono CJK NF Full Lig` if you want ligatures. If an app still shows the old outlines, close it and open it again; font caches occasionally need a gentle tap.
 
 > [!NOTE]
-> Both files are ordinary TrueType, the largest about 26 MB, well below GitHub's 100 MB per-file limit, so Git LFS is not used. The `.gitattributes` file only marks `.ttf`, `.png` and `.zip` as binary, so Git does not kindly try to diff them as text.
+> All three files are ordinary TrueType, the largest about 26 MB, well below GitHub's 100 MB per-file limit, so Git LFS is not used. The `.gitattributes` file only marks `.ttf`, `.png` and `.zip` as binary, so Git does not kindly try to diff them as text.
 
 ## A first try
 
@@ -78,7 +83,15 @@ printf '\ue0b0 \uf07c \U000f0001 中文 漢字 한글 あア 㐀 ｱ Ａ 0O 1lI\
 
 What to expect: `Anthropic` keeps its old face, CJK follows at a tidy two cells, icons take one cell, no tofu boxes, no character poking its head above the line. Put `0` next to `O` and `1` next to `l`: each keeps its own temper, and none of them is mistaken for another.
 
-In CSS, declare both and let the Full build be the fallback:
+With the ligature build, try one more line:
+
+```bash
+printf 'const ok = a => b !== c;  // => !== -> <= >=\n'
+```
+
+`=>` folds into an arrow, `!==` becomes three barred strokes, and `->` ends in an arrowhead. To turn ligatures off, disable `calt` and `liga` in an editor that exposes font features, or simply pick one of the two non-ligature builds.
+
+In CSS, declare all three and let Full and Lig each cover their own ground:
 
 ```css
 @font-face {
@@ -96,18 +109,27 @@ In CSS, declare both and let the Full build be the fallback:
   font-style: normal;
   font-display: swap;
 }
+
+@font-face {
+  font-family: "Anthropic Mono CJK NF Full Lig";
+  src: url("./AnthropicMono-Regular-CJK-NF-Full-Lig.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 ```
 
 Write `font-weight: 400` and nothing else. This is a static single weight with no continuous 100-to-700 range; when you ask for `bold`, the browser synthesises it. That is the browser's idea, not another skeleton hiding in the file.
 
-## How the two builds divide the work
+## How the three builds divide the work
 
 | File | Who lives inside | For whom |
 | :--- | :--- | :--- |
 | `AnthropicMono-Regular-CJK-NF.ttf` | Latin, Simplified Chinese, kana, box drawing and 10,379 NF icons | Anyone who wants the lighter bag for daily terminal use |
 | `AnthropicMono-Regular-CJK-NF-Full.ttf` | All of the above, plus Extension A, the full Unified Ideographs block, Hangul, jamo, fullwidth forms and compatibility ideographs | Anyone meeting rare characters or Korean, or who simply wants it all at once |
+| `AnthropicMono-Regular-CJK-NF-Full-Lig.ttf` | Every codepoint of Full, plus 246 ligature lookups and 123 ligature glyphs from Maple | Anyone who wants `=>` to become an arrow without giving up the full character set |
 
-The two carry different family names, so installing both causes no quarrel. The earlier file was not edited in place; Full is a separate build. A codepoint-by-codepoint comparison shows zero changes to the old `cmap` targets and zero changes to the old advances.
+The three carry different family names, so installing them together causes no quarrel. The earlier file was not edited in place; Full and Lig are separate builds. A codepoint-by-codepoint comparison shows zero changes to the old `cmap` targets and zero changes to the old advances.
 
 ## The small matter of being monospaced
 
@@ -119,25 +141,49 @@ The whole font has only four advance values: 1220, 2440, 0 for combining marks, 
 
 ## Specifications
 
-| Item | NF build | Full build |
-| :--- | ---: | ---: |
-| Format | Static single-weight TrueType | Static single-weight TrueType |
-| Weight | Regular 400 | Regular 400 |
-| `unitsPerEm` | 2000 | 2000 |
-| Glyphs | 33,274 | 55,958 |
-| Codepoints | 33,198 | 56,002 |
-| Non-BMP codepoints | 6,890 | 9,484 |
-| NF icons | 10,379 | 10,379 |
-| `GSUB` lookups | 18 | 18 |
-| 1 cell / 2 cell | 1220 / 2440 | 1220 / 2440 |
-| `hhea` ascent / descent | 2040 / -600 | 2040 / -600 |
-| File size | about 20 MB | about 26 MB |
+| Item | NF build | Full build | Lig build |
+| :--- | ---: | ---: | ---: |
+| Format | Static single-weight TrueType | Static single-weight TrueType | Static single-weight TrueType |
+| Weight | Regular 400 | Regular 400 | Regular 400 |
+| `unitsPerEm` | 2000 | 2000 | 2000 |
+| Glyphs | 33,274 | 55,958 | 56,081 |
+| Codepoints | 33,198 | 56,002 | 56,002 |
+| Non-BMP codepoints | 6,890 | 9,484 | 9,484 |
+| NF icons | 10,379 | 10,379 | 10,379 |
+| `GSUB` lookups | 18 | 18 | 264 |
+| Ligature rules | none | none | 246 lookups / 123 glyphs |
+| 1 cell / 2 cell | 1220 / 2440 | 1220 / 2440 | 1220 / 2440 |
+| `hhea` ascent / descent | 2040 / -600 | 2040 / -600 | 2040 / -600 |
+| File size | about 20 MB | about 26 MB | about 26 MB |
+
+The Lig build's 56,081 glyphs are exactly the Full build's 55,958 plus 123 ligature and sequence glyphs. Not one codepoint was added: ligatures live in `GSUB` and take no door number in `cmap`.
 
 `unitsPerEm` is how many squares one em is cut into. Anthropic Mono was already 2000; Maple Mono NF CN and Noto Sans CJK are 1000, so every borrowed outline was multiplied by `1220 / 600 = 2.03333`, exactly the same factor as the first batch of Chinese. New characters and old ones stand together without one of them looking plumper. Vertical metrics stay at the base values, so terminal line height does not move.
 
+## The page of programming ligatures
+
+The first two builds set every character down one by one: `=>` is an equal sign followed by a greater-than sign. The third learned one more trick, folding neighbouring symbols into a single stroke only while code is being written.
+
+This is not a picture pasted on top. Maple Mono NF CN stores its ligatures in `calt`: 126 chain-context lookups watch the neighbours, 120 single-substitution lookups swap one character of the sequence for a `.liga` outline and the rest for `SPC`, a hollow glyph that still occupies one cell. The `.liga` strokes reach past their own advance box and join the empty cell after them, so `=>` looks like one arrow while still measuring 2440, exactly the width of two characters.
+
+Moving it over needed three small operations. Input glyphs with Unicode were mapped by codepoint to whichever glyph actually owns that codepoint in the merged font. The 123 unencoded ligature, sequence and hollow glyphs had their outlines copied and scaled by the same `2.03333`, with every advance normalised to 1220. All 246 lookups were deep-copied, had their glyph names and lookup indices rewritten, and were registered under both `calt` and `liga` so browsers, editors and terminals each find a door they know. The original 18 lookups were left alone.
+
+HarfBuzz measured 26 sample strings: 24 ligated, with **zero change to total advance**. Chinese, Hangul, kana and NF icons are entirely unaffected. Ligatures are on by default when no features are passed; to switch them off:
+
+```css
+/* turn ligatures off temporarily in the Lig build */
+code { font-feature-settings: "calt" 0, "liga" 0; }
+/* or turn them on explicitly */
+code { font-feature-settings: "calt" 1, "liga" 1; }
+```
+
+A few sequences stay honestly plain: `&&`, `::`, `www`, `TODO`, `FIXME`, `<>`, `[]`, `{}`, `+++`. They are not missing by accident; upstream simply wrote no rule for them, and we took the set as given. The two [ligature comparison sheets](./SPECIMENS.md) set off and on side by side, so what changed and what did not can be counted at a glance.
+
 ## How many characters it knows
 
-| Range | NF build | Full build |
+The table applies to Full and Lig alike: a codepoint-by-codepoint comparison shows zero difference in `cmap`.
+
+| Range | NF build | Full / Lig build |
 | :--- | ---: | ---: |
 | Basic Latin U+0020–007E | 95 / 95 | 95 / 95 |
 | CJK punctuation U+3000–303F | 46 / 64 | 64 / 64 |
@@ -168,9 +214,9 @@ Count only Nerd Font's standard icon ranges and you get 9,590. The remaining 789
 
 ## A few small things, said plainly first
 
-- **Extension B is not full.** The two upstream sources offer only 2,109 of those characters; the other 40,611 are not in our local sources. A single TrueType file holds at most 65,535 glyphs, and Full stands at 55,958 with 9,577 to spare, so the whole of Extension B would not fit anyway. More would need another very large ideograph font, and the ceiling would still be there.
+- **Extension B is not full.** The two upstream sources offer only 2,109 of those characters; the other 40,611 are not in our local sources. A single TrueType file holds at most 65,535 glyphs; Full stands at 55,958 and Lig at 56,081 with 9,454 to spare, so the whole of Extension B would not fit anyway. More would need another very large ideograph font, and the ceiling would still be there.
 - **Unicode's own empty seats.** 146 compatibility ideographs, 5 Bopomofo, 3 Hiragana and 15 fullwidth forms are unassigned or reserved codepoints that upstream also lacks. They are not missing because of the merge.
-- **Programming ligatures were not carried over.** Maple's 470 calt / cvXX / ssXX lookups refer to its own Latin glyph names, which do not match Anthropic Mono's; forcing them across would tangle both fonts' `GSUB`. HarfBuzz confirms that `liga` produces no substitution for `=> !== ->` or `ff fi fl`, so the specimens honestly say "on and off are identical, used here to check monospaced alignment" rather than pretending a ligature exists.
+- **The first two builds have no programming ligatures.** NF and Full keep Anthropic Mono's original 18 lookups and carry over none of Maple's `calt` / `cvXX` / `ssXX`, so `=> !== ->` and `ff fi fl` are set glyph by glyph. If you want ligatures, install the third Lig build: it is a separate branch and does not reshape the two you already have.
 - **One weight only.** Static Regular 400, neither plump nor thin, standing quite steadily.
 - **The Latin skeleton is untouched.** The original `aalt`, `case`, `liga`, `frac`, `tnum` and friends are all still there.
 - **The names are new.** The families are `Anthropic Mono CJK NF` and `Anthropic Mono CJK NF Full`; neither touches the reserved names `Noto` or `Source`, nor quarrels with an Anthropic Mono already on your system.
@@ -183,11 +229,11 @@ Every link is relative, so a clone stays clickable.
 
 - [`AnthropicMono-Regular-CJK-NF.ttf`](./AnthropicMono-Regular-CJK-NF.ttf) — the light NF build
 - [`AnthropicMono-Regular-CJK-NF-Full.ttf`](./AnthropicMono-Regular-CJK-NF-Full.ttf) — the full build
-- [`specimens/`](./specimens/) — nine specimens in several styles, plus one repository banner
+- [`specimens/`](./specimens/) — nine specimens in several styles, two ligature comparison sheets and one repository banner
 - [`SPECIMENS.md`](./SPECIMENS.md) — how each specimen follows the rules
 - [`FONT-NOTICES.md`](./FONT-NOTICES.md) — sources, coverage figures and licensing
 - [`OFL-1.1-MAPLE.txt`](./OFL-1.1-MAPLE.txt) / [`OFL-1.1-NOTO.txt`](./OFL-1.1-NOTO.txt) — both license texts
-- [`scripts/`](./scripts/) — merge, verification and specimen rendering scripts
+- [`scripts/`](./scripts/) — merge, ligature branch, verification and specimen rendering scripts
 - [`CHANGELOG.md`](./CHANGELOG.md) — how the two builds came to be
 - [`README.md`](./README.md) — the Chinese version
 - [`.gitattributes`](./.gitattributes) — which files Git should not read as text
@@ -208,7 +254,8 @@ Pull requests are welcome, and so is a single typo fix. The most useful directio
 - [ ] Add rarer ideographs beyond Extension B, or find a way to fit them under the glyph ceiling
 - [ ] Add static weights other than 400
 - [ ] Build a full NF icon index specimen grouped by icon set
-- [x] Lay out nine specimens in several styles, with light and dark grounds checked for small sizes and reversed type
+- [x] Lay out eleven images: nine specimens in several styles and two ligature comparisons, with light and dark grounds checked for small sizes and reversed type
+- [x] Build a separate programming-ligature branch without touching the first two fonts
 
 Please open an Issue first to say what you plan to do, so two people do not redraw the same stroke at the same time. It would be charming, but wasteful.
 
@@ -217,7 +264,7 @@ Please open an Issue first to say what you plan to do, so two people do not redr
 This repository distributes build artefacts and documentation only; **it does not relicense any upstream font**. Three sources, to be read separately:
 
 - **Latin and original symbols** come from Anthropic Mono and belong to their own rights holders. Check its original terms before using, redistributing or shipping commercially.
-- **Chinese, kana, box drawing and Nerd Font icons** come from Maple Mono NF CN v7.9, Copyright 2022 The Maple Mono Project Authors, under the [SIL Open Font License 1.1](./OFL-1.1-MAPLE.txt). The full license and original copyright notice ship with this repository, and the fonts carry the credit in their `name` tables.
+- **Chinese, kana, box drawing, Nerd Font icons and the Lig build's programming ligature glyphs** come from Maple Mono NF CN v7.9, Copyright 2022 The Maple Mono Project Authors, under the [SIL Open Font License 1.1](./OFL-1.1-MAPLE.txt). The full license and original copyright notice ship with this repository, and all three fonts carry the credit in their `name` tables.
 - **Additional Extension A/B, Hangul, jamo, fullwidth forms and symbols** come from Noto Sans Mono CJK SC and Source Han Sans SC, Copyright 2014–2025 Adobe, under the [SIL Open Font License 1.1](./OFL-1.1-NOTO.txt).
 
 Under the OFL, a file containing these glyphs is a derivative font: redistribution must include the license text and copyright notice, the reserved names `Noto` and `Source` may not be used as font names, and the derivative itself must be licensed under OFL 1.1 rather than declared MIT or proprietary. The icon sets themselves (Powerline, Font Awesome, Devicons, Seti-UI, Codicons, Material Design Icons and others) carry their own licenses and arrive here with Maple Mono.
@@ -247,7 +294,7 @@ git commit -m "Refresh fonts and specimens"
 git push origin main
 ```
 
-For a new release, gather both fonts, the nine specimens and the license texts into one archive, recompute `SHA256SUMS.txt`, then create a new tag in Releases and attach the assets. The Source code archives GitHub adds automatically are repository snapshots, not the release bundle.
+For a new release, gather all three fonts, the eleven images and the license texts into one archive, recompute `SHA256SUMS.txt`, then create a new tag in Releases and attach the assets. The Source code archives GitHub adds automatically are repository snapshots, not the release bundle.
 
 Once pushed, glance at the front page to see that the banner and the badges are sitting nicely. That is all.
 

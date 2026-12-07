@@ -1,8 +1,8 @@
 # 样张说明 / Specimen Notes
 
-九张预览图按 `specimen_new.md` 铺开。五种风格，浅底深字与深底浅字都验过；固定底色的那几张不另出相反底色的整版，改为同图挂一块反向检验块。中文在前，英文摘要在后。
+十一张图按 `specimen_new.md` 铺开：九张常规样张，加两张编程连字专项对照图。五种风格，浅底深字与深底浅字都验过；固定底色的那几张不另出相反底色的整版，改为同图挂一块反向检验块。中文在前，英文摘要在后。
 
-## 九张图各是谁
+## 十一张图各是谁
 
 | 文件 | 字体 | 风格 | 画布 |
 | :--- | :--- | :--- | :--- |
@@ -14,19 +14,21 @@
 | `specimen-nf-paper.png` | NF 版 | 纸样风（浅底固定） | 1800 × 4801，长图 |
 | `specimen-full-minimal-light.png` | Full 版 | 极简风，浅底方图 | 2000 × 2000 |
 | `specimen-full-minimal-dark.png` | Full 版 | 极简风，深底方图 | 2000 × 2000 |
+| `specimen-lig-comparison-dark.png` | Lig 版 | 连字对照 · 代码编辑器风（深底固定） | 1800 × 3988，长图 |
+| `specimen-lig-comparison-light.png` | Lig 版 | 连字对照 · 瑞士网格（浅底深字） | 1800 × 3988，长图 |
 | `banner-full-2x1.png` | Full 版 | 头图横幅，版式 16 | 2000 × 1000 |
 
 ## 画布与输出
 
 - 长图成品宽 1800，落在规范要求的 1600 到 2400 之间；按 2 倍图制作，逻辑宽 900，没有在逻辑层再乘一次。
-- 长图逻辑高最低 2400、最高 3027，都在单段 2700 到 3240 的允许区间内，没有一张需要分段。
+- 六张常规长图逻辑高 2400 到 3027，两张连字对照长图 1993，都落在单段不超过 3240 的允许区间内，没有一张需要分段。
 - 方图与头图属于精简画布：方图 2000 × 2000，头图 2000 × 1000（2:1），豁免完整五区块与三屏限制。
-- 四周安全边距取画布宽度的 9%，瑞士网格两版取规范指定的 8%。九张图四边逐像素复检，墨迹占比全部为 0。
+- 四周安全边距取画布宽度的 9%，瑞士网格两版与浅底连字对照取规范指定的 8% 到 9% 口径。十一张图四边逐像素复检，墨迹占比全部为 0。
 - 全部为 sRGB PNG。
 
 ## 五个必备区块，顺序固定
 
-长图六张都是单栏流，共用一条左边界与一条基线：
+六张常规长图都是单栏流，共用一条左边界与一条基线（两张连字对照图是专项检验图，改用双栏对称，见下一节）：
 
 1. **头部**：字体名、字重、版本、授权、日期。字号 40.5 / 30.375 / 22.78 / 17.09，按 1.333 等比。等宽字体里中文占两格，54 像素放不下完整家族名，所以整体降了一级。
 2. **字符集总览**：拉丁大小写、数字与西文标点、中文标点、中文常用字、注音与假名、框线几何箭头、Nerd Font 图标；Full 版另加扩展 A、扩展 B、Hangul 音节与字母、兼容汉字、半角片假名、全角拉丁数字。统一按前进宽度排，中文 2 cell、图标 1 cell，不逐字微调位置。只列字体真正覆盖的字，缺字跳过并在终端告警，九张图最终缺字告警为 0。
@@ -51,24 +53,36 @@
 - **极简风**：方图精简画布，只留头部、一条细分隔线与字号阶梯、细节特写两个样本区块，浅底深底各一版。
 - **头图横幅**：版式 16，2:1 精简画布。左侧约四成放头部元数据，右侧约六成放一枚墨迹高 305 逻辑像素的「永」，超过画布高六成；字体名分两行 32 逻辑像素，缩到 640 像素宽仍清楚。豁免完整五区块与字符集总览。
 
+## 连字对照专项图
+
+两张专项图是「另出的检验图」，不冒充完整五区块常规样张，但规范里该守的一条没少。
+
+- **整体骨架**：版式 4 双栏对称。两栏等宽，栏距 30 逻辑像素，左栏标 `calt OFF · 逐字`，右栏标 `calt ON · 连字`，各栏贴本栏左边界，栏内不居中。
+- **头部**：字体名、字重、版本、授权、日期齐备，字号 36 / 27 / 20.25 / 15.19，按 1.333 等比。等宽字体里中文占两格，名字长，整体降了一级才不被裁切。
+- **主体**：24 组序列逐行对齐，每组整串交给 RAQM 排版，左栏传 `-calt -liga`，右栏传 `+calt +liga`。右侧 10 像素标注写清这组的名字，不只靠颜色表达差异。末行放一组中文，用来证明连字不碰汉字。
+- **附加条**：反向块（深底图放浅底块，浅底图放深底块），10 与 12 两档各一行 OFF、一行 ON；页脚台账一行 10 像素，写版本、字形数、许可证与构建号。主体一项加附加条两项，总数三项，未超上限。
+- **风格**：深底是代码编辑器风 `#1E1F22`，朱橙强调；浅底是瑞士网格米白底，单一朱红强调。两者都不画结构线、不加颗粒（瑞士网格本就无颗粒，纸样风那一层轻颗粒只属于纸样风）。
+- **同图检验**：连字开与关的差别要看得见，所以两张都同图挂反向块，浅底深字与深底浅字都验过 10 与 12 两档小字。
+
 ## 禁止项逐条避开
 
-无描边、无投影、无渐变、无拉伸压扁、无假粗体假斜体、无样机外壳与透视、无做旧纹理（纸样风那层轻颗粒除外）。差异不只靠颜色：连字开与关有文字标注。全图只用被展示的那一枚字体，连标注、编号、图注都不例外，因此不存在「混用第二种字体却不标注」的问题。没有字体文件才需要标「待验」的六项，这里都有真实文件、真实轮廓与 HarfBuzz 实测。九张图里没有渲染任何 emoji 字符，NF 图标是私用区码位，不是表情符号。
+无描边、无投影、无渐变、无拉伸压扁、无假粗体假斜体、无样机外壳与透视、无做旧纹理（纸样风那层轻颗粒除外）。差异不只靠颜色：连字开与关有文字标注。全图只用被展示的那一枚字体，连标注、编号、图注都不例外，因此不存在「混用第二种字体却不标注」的问题。没有字体文件才需要标「待验」的六项，这里都有真实文件、真实轮廓与 HarfBuzz 实测。十一张图里没有渲染任何 emoji 字符，NF 图标是私用区码位，不是表情符号。
 
 ## 复现
 
 ```bash
-python scripts/render_gallery.py
+python scripts/render_gallery.py                 # 九张常规样张
+python scripts/render_ligature_specimen.py       # 两张连字对照图
 ```
 
-脚本依赖 fontTools、Pillow 与 NumPy，输出 `specimens/` 下九张 PNG，并在终端打印每张的尺寸、逻辑高、四边安全边距墨迹占比与缺字告警。字体路径写在脚本头部。
+脚本依赖 fontTools、Pillow 与 NumPy，连字对照还需 Pillow 带 libraqm 的布局引擎；输出 `specimens/` 下十一张 PNG，并在终端打印每张的尺寸、逻辑高、四边安全边距墨迹占比与缺字告警。字体路径写在脚本头部。
 
 ---
 
 ## English summary
 
-Nine specimens follow `specimen_new.md`. Long images are 1800 pixels wide at 2x (logical width 900), with logical heights from 2400 to 3027, all inside the single-segment limit of 2700 to 3240. Two square canvases are 2000 x 2000 and one 2:1 banner is 2000 x 1000, both exempt from the full five-block requirement. Safe margins are 9 percent of canvas width, or 8 percent for the Swiss grid pair; all four edges of all nine images were checked pixel by pixel and contain no ink.
+Eleven images follow `specimen_new.md`: nine regular specimens and two programming-ligature comparison sheets. Long images are 1800 pixels wide at 2x (logical width 900), with logical heights from 1993 to 3027, all inside the single-segment limit of 3240. Two square canvases are 2000 x 2000 and one 2:1 banner is 2000 x 1000, both exempt from the full five-block requirement. Safe margins are 8 to 9 percent of canvas width; all four edges of all eleven images were checked pixel by pixel and contain no ink.
 
 The six long images share one left edge and one baseline. The five mandatory blocks appear in fixed order: header with 1.333 modular sizes, character overview aligned on advance widths, a 10-to-72 size ladder with 1.45 leading, a paragraph sample (real code for the two dark styles, a 36-character Chinese passage for the others), and a 200-logical-pixel detail close-up with three marks located from real ink pixels. Exactly three additional strips are used: the ambiguous-glyph strip, a reversed block with 10 and 12 px samples, and a control-string band. With the single-column flow and the stepped ladder as two main layouts, the total is five, within the limit.
 
-Fixed-background styles (code editor, dark technical, paper) ship as one image each with a reversed block inside; Swiss grid and minimal square each ship in light and dark versions. The banner follows layout 16 with a 305-logical-pixel 永 on the right. No gradients, outlines, shadows, distortion, fake weights, mock-ups or emoji appear anywhere, and every character, including labels, is set in the font being shown. Run `python scripts/render_gallery.py` to reproduce all nine.
+The two ligature sheets are separate inspection images rather than full five-block specimens: layout 4 symmetric columns, left `calt OFF`, right `calt ON`, 24 sequences aligned line by line with 10 px labels, a reversed block at 10 and 12 px, and a one-line footer ledger. Dark uses code editor styling, light uses the Swiss grid; both keep the same 1.333 modular header and the same 9 percent safe margins. Fixed-background styles (code editor, dark technical, paper) ship as one image each with a reversed block inside; Swiss grid and minimal square each ship in light and dark versions. The banner follows layout 16 with a 305-logical-pixel 永 on the right. No gradients, outlines, shadows, distortion, fake weights, mock-ups or emoji appear anywhere, and every character, including labels, is set in the font being shown. Run `python scripts/render_gallery.py` for the nine specimens and `python scripts/render_ligature_specimen.py` for the two comparison sheets.

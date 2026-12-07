@@ -24,11 +24,24 @@
 - 按 `specimen_new.md` 铺了九张不同风格的预览图：代码编辑器风、深色技术风、瑞士网格、纸样风、极简风与头图横幅，浅底深底各验过小字与反白。
 - 新建本仓库，中文 README 为主、英文 README 为次，全仓不带一个 emoji 字符。
 
+## v1.2.0 · 2026-12-08 · 编程连字分支
+
+第三枚字体落地，前两枚一个点没动。
+
+- 把 Maple Mono NF CN 的 `calt` 编程连字整套搬来：126 个链式上下文 lookup、120 个单替换 lookup、123 枚连字与序列件字形。
+- 有 Unicode 的输入字形按码位映射，无 Unicode 的辅助字形复制轮廓并按 `2.03333` 等比缩放，advance 统一归到 1220。
+- 246 个 lookup 深拷贝后重写字形名与引用编号，追加到基底 18 个之后，共 264 个；`calt` 与 `liga` 两个特性都挂在全部 2 个 Script 上。
+- Coverage 按新 glyph id 升序重排，清掉 fontTools 缓存的反向字形映射，编译无规范警告。
+- 家族名 `Anthropic Mono CJK NF Full Lig`，56,081 字形、56,002 码位；与 Full 版逐码位比对，`cmap` 指向与步进变化都是 0。
+- HarfBuzz 26 组样本里 24 组真连上，总 advance 变化 0；默认即开，中文、Hangul、假名与图标不受影响。
+- 新增两张连字专项对照图：代码编辑器风深底与瑞士网格浅底，左栏关、右栏开，24 组逐行对齐。
+- 双语 README、样张说明、来源说明与本篇都补上了第三枚；全仓依旧没有一个 emoji 字符。
+
 ## 还没做的事
 
 - 扩展 B 以后的生僻字，仍受上游覆盖与 TrueType 字形上限约束。
 - 400 以外的静态字重。
-- 编程连字：上游特性表的字形名与基底对不上，暂不迁移。
+- 给 NF 版也做一枚轻量连字分支（目前只有 Full Lig 一枚）。
 
 ---
 
@@ -36,6 +49,8 @@
 
 **v1.0.0 (2026-12-08, NF build):** Anthropic Mono Regular kept all 603 original codepoints; Maple Mono NF CN v7.9 supplied Simplified Chinese, kana, box drawing, Bopomofo and 10,379 Nerd Font icons. Outlines scaled by `1220 / 600`, advances classified as 1220 / 2440 / 0, two new format 12 subtables carried 6,890 non-BMP icons, and the 18 base GSUB lookups were kept. Result: 33,274 glyphs, 33,198 codepoints.
 
+**v1.2.0 (2026-12-08, programming ligature branch):** A third font, `Anthropic Mono CJK NF Full Lig`, brings Maple's `calt` ligatures over without touching the first two. 126 chain-context lookups, 120 single substitutions and 123 auxiliary glyphs were mapped by codepoint or copied at the same `2.03333` scale, then appended to the base 18 lookups (264 total) under both `calt` and `liga`. Result: 56,081 glyphs, 56,002 codepoints, zero change to `cmap` or advances. HarfBuzz ligates 24 of 26 samples with zero change to total advance; CJK, Hangul, kana and icons are unaffected. Two ligature comparison sheets were added, and all documentation updated. The repository still contains no emoji.
+
 **v1.1.0 (2026-12-08, Full build and specimens):** Noto Sans Mono CJK SC added 22,762 codepoints and Source Han Sans SC added the last 42, for 22,684 new outlines at the same scale. Extension A, Unified Ideographs, Hangul syllables, jamo, halfwidth kana and CJK punctuation became full. Result: 55,958 glyphs, 56,002 codepoints, with 9,577 slots spare. Upstream credits were written into `name` ID 0, both OFL texts were attached, and nine specimens in five styles plus a banner were laid out following `specimen_new.md`. The Chinese README is primary, the English one secondary, and the repository contains no emoji characters.
 
-**Still open:** rarer ideographs beyond Extension B, weights other than 400, and programming ligatures whose upstream glyph names do not match the base font.
+**Still open:** rarer ideographs beyond Extension B, weights other than 400, and a lightweight ligature branch of the NF build (only Full Lig exists so far).
