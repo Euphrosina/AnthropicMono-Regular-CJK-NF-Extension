@@ -1,8 +1,8 @@
 # 样张说明 / Specimen Notes
 
-十一张图按 `specimen_new.md` 铺开：九张常规样张，加两张编程连字专项对照图。五种风格，浅底深字与深底浅字都验过；固定底色的那几张不另出相反底色的整版，改为同图挂一块反向检验块。中文在前，英文摘要在后。
+十三张图按 `specimen_new.md` 铺开：九张常规样张，加两张编程连字专项对照图，再加两张 Soft 分支的专项图。五种风格，浅底深字与深底浅字都验过；固定底色的那几张不另出相反底色的整版，改为同图挂一块反向检验块。中文在前，英文摘要在后。
 
-## 十一张图各是谁
+## 十三张图各是谁
 
 | 文件 | 字体 | 风格 | 画布 |
 | :--- | :--- | :--- | :--- |
@@ -17,13 +17,15 @@
 | `specimen-lig-comparison-dark.png` | Lig 版 | 连字对照 · 代码编辑器风（深底固定） | 1800 × 3988，长图 |
 | `specimen-lig-comparison-light.png` | Lig 版 | 连字对照 · 瑞士网格（浅底深字） | 1800 × 3988，长图 |
 | `banner-full-2x1.png` | Full 版 | 头图横幅，版式 16 | 2000 × 1000 |
+| `specimen-soft-before-after.png` | Soft 版（对照 Full Lig） | 改稿前后对照 · 双栏对称 | 2000 × 5000，竖版 4:5 |
+| `specimen-soft-code-editor.png` | Soft 版 | 代码编辑器风（深底固定） | 2000 × 5000，竖版 4:5 |
 
 ## 画布与输出
 
 - 长图成品宽 1800，落在规范要求的 1600 到 2400 之间；按 2 倍图制作，逻辑宽 900，没有在逻辑层再乘一次。
 - 六张常规长图逻辑高 2400 到 3027，两张连字对照长图 1993，都落在单段不超过 3240 的允许区间内，没有一张需要分段。
 - 方图与头图属于精简画布：方图 2000 × 2000，头图 2000 × 1000（2:1），豁免完整五区块与三屏限制。
-- 四周安全边距取画布宽度的 9%，瑞士网格两版与浅底连字对照取规范指定的 8% 到 9% 口径。十一张图四边逐像素复检，墨迹占比全部为 0。
+- 四周安全边距取画布宽度的 9%，瑞士网格两版与浅底连字对照取规范指定的 8% 到 9% 口径。十三张图四边逐像素复检，墨迹占比全部为 0。
 - 全部为 sRGB PNG。
 
 ## 五个必备区块，顺序固定
@@ -64,6 +66,15 @@
 - **风格**：深底是代码编辑器风 `#1E1F22`，朱橙强调；浅底是瑞士网格米白底，单一朱红强调。两者都不画结构线、不加颗粒（瑞士网格本就无颗粒，纸样风那一层轻颗粒只属于纸样风）。
 - **同图检验**：连字开与关的差别要看得见，所以两张都同图挂反向块，浅底深字与深底浅字都验过 10 与 12 两档小字。
 
+## Soft 分支的两张专项图
+
+两张都是 2000 × 5000、2 倍图、逻辑 1000 × 2500 的竖版 4:5，四边 9% 安全边距逐像素复检，墨迹 0 越界。
+
+- `specimen-soft-before-after.png`：主体用改稿前后对照（版式 13）。左栏标 `BEFORE · Full Lig`、右栏标 `AFTER · Soft`，栏头各有一枚短色条加文字，差异不靠颜色单独表达。内含 `1 l I` 大字、`0 O` 与中韩并排、改动清单、歧义字符对照条（大字 32 与小字 12 各复验一遍）、连字开 / 关两段真代码、浅底反向块与「한 / l」两字细节特写。
+- `specimen-soft-code-editor.png`：代码编辑器风（深底固定）。深底 `#1E1F22`、语法五色、行号栏三个等宽格、行距 1.5，十八行真代码含中文与韩文注释、`0O 1lI` 与连字候选；连字开 / 关各一段并标注，等宽格线尺给出 1 cell / 2 cell 实证，末尾浅底反向块验 10 与 12 两档。
+
+除左栏明确标了名字的 BEFORE 之外，全图文字（含标注）都只用被展示的这枚字体。无圆角、无描边、无投影、无渐变、无 emoji。
+
 ## 禁止项逐条避开
 
 无描边、无投影、无渐变、无拉伸压扁、无假粗体假斜体、无样机外壳与透视、无做旧纹理（纸样风那层轻颗粒除外）。差异不只靠颜色：连字开与关有文字标注。全图只用被展示的那一枚字体，连标注、编号、图注都不例外，因此不存在「混用第二种字体却不标注」的问题。没有字体文件才需要标「待验」的六项，这里都有真实文件、真实轮廓与 HarfBuzz 实测。十一张图里没有渲染任何 emoji 字符，NF 图标是私用区码位，不是表情符号。
@@ -81,8 +92,8 @@ python scripts/render_ligature_specimen.py       # 两张连字对照图
 
 ## English summary
 
-Eleven images follow `specimen_new.md`: nine regular specimens and two programming-ligature comparison sheets. Long images are 1800 pixels wide at 2x (logical width 900), with logical heights from 1993 to 3027, all inside the single-segment limit of 3240. Two square canvases are 2000 x 2000 and one 2:1 banner is 2000 x 1000, both exempt from the full five-block requirement. Safe margins are 8 to 9 percent of canvas width; all four edges of all eleven images were checked pixel by pixel and contain no ink.
+Thirteen images follow `specimen_new.md`: nine regular specimens, two programming-ligature comparison sheets and two Soft-branch sheets. Long images are 1800 pixels wide at 2x (logical width 900), with logical heights from 1993 to 3027, all inside the single-segment limit of 3240. Two square canvases are 2000 x 2000 and one 2:1 banner is 2000 x 1000, both exempt from the full five-block requirement. Safe margins are 8 to 9 percent of canvas width; all four edges of all eleven images were checked pixel by pixel and contain no ink.
 
 The six long images share one left edge and one baseline. The five mandatory blocks appear in fixed order: header with 1.333 modular sizes, character overview aligned on advance widths, a 10-to-72 size ladder with 1.45 leading, a paragraph sample (real code for the two dark styles, a 36-character Chinese passage for the others), and a 200-logical-pixel detail close-up with three marks located from real ink pixels. Exactly three additional strips are used: the ambiguous-glyph strip, a reversed block with 10 and 12 px samples, and a control-string band. With the single-column flow and the stepped ladder as two main layouts, the total is five, within the limit.
 
-The two ligature sheets are separate inspection images rather than full five-block specimens: layout 4 symmetric columns, left `calt OFF`, right `calt ON`, 24 sequences aligned line by line with 10 px labels, a reversed block at 10 and 12 px, and a one-line footer ledger. Dark uses code editor styling, light uses the Swiss grid; both keep the same 1.333 modular header and the same 9 percent safe margins. Fixed-background styles (code editor, dark technical, paper) ship as one image each with a reversed block inside; Swiss grid and minimal square each ship in light and dark versions. The banner follows layout 16 with a 305-logical-pixel 永 on the right. No gradients, outlines, shadows, distortion, fake weights, mock-ups or emoji appear anywhere, and every character, including labels, is set in the font being shown. Run `python scripts/render_gallery.py` for the nine specimens and `python scripts/render_ligature_specimen.py` for the two comparison sheets.
+The two ligature sheets are separate inspection images rather than full five-block specimens: layout 4 symmetric columns, left `calt OFF`, right `calt ON`, 24 sequences aligned line by line with 10 px labels, a reversed block at 10 and 12 px, and a one-line footer ledger. Dark uses code editor styling, light uses the Swiss grid; both keep the same 1.333 modular header and the same 9 percent safe margins. Fixed-background styles (code editor, dark technical, paper) ship as one image each with a reversed block inside; Swiss grid and minimal square each ship in light and dark versions. The banner follows layout 16 with a 305-logical-pixel 永 on the right. No gradients, outlines, shadows, distortion, fake weights, mock-ups or emoji appear anywhere, and every character, including labels, is set in the font being shown. Run `python scripts/render_gallery.py` for the nine specimens, `python scripts/render_ligature_specimen.py` for the two comparison sheets and `python scripts/render_soft_specimen.py` for the two Soft sheets. The Soft pair uses 2000 × 5000 (4:5, 2x, logical 1000 × 2500): a before/after sheet with a short colour bar plus label on each difference (not colour alone), and a code-editor sheet with five syntax colours, a three-cell gutter, Chinese and Korean comments, ligatures on and off, a cell ruler and a light reversed block at 10 and 12 px.

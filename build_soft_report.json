@@ -1,0 +1,92 @@
+{
+  "source": "AnthropicMono-Regular-CJK-NF-Full-Lig.ttf",
+  "output": "AnthropicMono-Regular-CJK-NF-Full-Lig-Soft.ttf",
+  "family": "Anthropic Mono CJK NF Full Lig Soft",
+  "scale": 2.033333333333333,
+  "latin_replaced": {
+    "1": {
+      "from_glyph": "one",
+      "to_glyph": "one",
+      "src_bbox": [
+        80,
+        0,
+        550,
+        740
+      ],
+      "dst_bbox": [
+        163,
+        0,
+        1118,
+        1505
+      ]
+    },
+    "l": {
+      "from_glyph": "l",
+      "to_glyph": "l",
+      "src_bbox": [
+        65,
+        -10,
+        549,
+        730
+      ],
+      "dst_bbox": [
+        132,
+        -20,
+        1116,
+        1484
+      ]
+    }
+  },
+  "hangul_codepoints": 11522,
+  "hangul_unique_glyphs": 11521,
+  "hangul_glyphs_changed": 11507,
+  "round_caps": 64518,
+  "round_corners": 191277,
+  "skipped": [
+    [
+      "U+0115F",
+      "composite/empty"
+    ],
+    [
+      "U+01160",
+      "composite/empty"
+    ]
+  ],
+  "bbox_oob": [],
+  "bbox_oob_count": 0,
+  "unchanged_checks": {
+    "U+04E2D": true,
+    "U+06587": true,
+    "U+03042": true,
+    "U+0E000": true,
+    "U+00030": true,
+    "U+0004F": true,
+    "U+00049": true
+  },
+  "changed_checks": {
+    "U+00031": true,
+    "U+0006C": true,
+    "U+0D55C": true,
+    "U+0AE00": true,
+    "U+0AC00": true,
+    "U+03141": true
+  },
+  "cmap_identical": true,
+  "advance_identical": true,
+  "numGlyphs": 56081,
+  "gsub_features": [
+    "aalt",
+    "calt",
+    "case",
+    "ccmp",
+    "dnom",
+    "frac",
+    "liga",
+    "locl",
+    "ordn",
+    "salt",
+    "sups"
+  ],
+  "gsub_lookups": 264,
+  "note": "只改 glyf 坐标与 name 表；中文、假名、NF 图标、连字与步进一律不动"
+}

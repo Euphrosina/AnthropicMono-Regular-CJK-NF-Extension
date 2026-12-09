@@ -37,6 +37,19 @@
 - 新增两张连字专项对照图：代码编辑器风深底与瑞士网格浅底，左栏关、右栏开，24 组逐行对齐。
 - 双语 README、样张说明、来源说明与本篇都补上了第三枚；全仓依旧没有一个 emoji 字符。
 
+## v1.3.0 · 2026-12-09 · Soft 分支
+
+第四枚字体落地，前三枚一个点没动。起于一条留言：`1` 和 `l` 不好区分，圆头的中文配方头的韩文有点割裂。
+
+- `one` 与 `l` 换成同源 Maple Mono NF CN v7.9 的圆头造型，按 `1220 / 600 = 2.03333` 等比缩放、基线对齐；`I`、`0`、`O` 与其余西文一个点没动。
+- 韩文 `U+AC00–D7A3`、`U+1100–11FF`、`U+3130–318F` 共 11,522 个码位、11,521 枚去重字形，实际改动 11,507 枚：平切端面换半圆帽，近直角用二次曲线磨圆。64,518 处圆帽、191,277 处圆角，bbox 越界 0。
+- 没有引入新字体源，也没有新增授权方；是在现有 `glyf` 二次轮廓上做几何手术。
+- `cmap` 逐码位一致、全部 advance 零变化、56,081 字形、264 个 GSUB lookup 全在；中文、假名、10,379 枚 NF 图标轮廓逐点一致；`fc-scan` 仍报 spacing 90 / weight 80。
+- 抽 300 个随机音节量墨迹面积：平均 3.6%、中位 3.1%、最大 16.7%，无一字超过 20%；放大目检过 `뜪` `돆` `뜍` `킦` `놤` `깈`。
+- 家族名 `Anthropic Mono CJK NF Full Lig Soft`，约 27 MB。
+- 新增两张样张：改稿前后对照（双栏对称）与代码编辑器风，同图浅底反向块验 10 / 12 两档；`SOFT-BRANCH.md`、`build_soft_report.json` 与三个脚本一并入库。
+- 双语 README、样张说明、来源说明与本篇都补上第四枚；全仓依旧没有一个 emoji 字符。
+
 ## 还没做的事
 
 - 扩展 B 以后的生僻字，仍受上游覆盖与 TrueType 字形上限约束。
@@ -52,5 +65,7 @@
 **v1.2.0 (2026-12-08, programming ligature branch):** A third font, `Anthropic Mono CJK NF Full Lig`, brings Maple's `calt` ligatures over without touching the first two. 126 chain-context lookups, 120 single substitutions and 123 auxiliary glyphs were mapped by codepoint or copied at the same `2.03333` scale, then appended to the base 18 lookups (264 total) under both `calt` and `liga`. Result: 56,081 glyphs, 56,002 codepoints, zero change to `cmap` or advances. HarfBuzz ligates 24 of 26 samples with zero change to total advance; CJK, Hangul, kana and icons are unaffected. Two ligature comparison sheets were added, and all documentation updated. The repository still contains no emoji.
 
 **v1.1.0 (2026-12-08, Full build and specimens):** Noto Sans Mono CJK SC added 22,762 codepoints and Source Han Sans SC added the last 42, for 22,684 new outlines at the same scale. Extension A, Unified Ideographs, Hangul syllables, jamo, halfwidth kana and CJK punctuation became full. Result: 55,958 glyphs, 56,002 codepoints, with 9,577 slots spare. Upstream credits were written into `name` ID 0, both OFL texts were attached, and nine specimens in five styles plus a banner were laid out following `specimen_new.md`. The Chinese README is primary, the English one secondary, and the repository contains no emoji characters.
+
+**v1.3.0 (2026-12-09, Soft branch):** A fourth build, `Anthropic Mono CJK NF Full Lig Soft`, answers a reader's note that `1` and `l` blur together and square-ended Hangul clashes with round-ended Chinese. `one` and `l` were taken from the same Maple Mono NF CN v7.9 source and scaled by `2.03333`; `I`, `0` and `O` were left alone. 11,507 Hangul glyphs were softened geometrically — flat stroke terminals became half-circle caps and near-right corners were rounded with quadratic curves, 64,518 caps and 191,277 corners in all, with zero bbox overflow. No new font source and no new rights holder were introduced. `cmap`, every advance, all 56,081 glyph slots and all 264 GSUB lookups are unchanged; Chinese, kana and NF icons are point-for-point identical. Across 300 random syllables the ink area moves 3.6 percent on average and 16.7 percent at most. Two new specimens, `SOFT-BRANCH.md`, a build report and three scripts were added; the repository still contains no emoji.
 
 **Still open:** rarer ideographs beyond Extension B, weights other than 400, and a lightweight ligature branch of the NF build (only Full Lig exists so far).

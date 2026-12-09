@@ -10,7 +10,7 @@
 | Maple Mono NF CN v7.9 | 简体中文、假名、框线、注音、标点、10,379 枚 Nerd Font 图标，以及第三枚的编程连字字形 | SIL OFL 1.1，Copyright 2022 The Maple Mono Project Authors |
 | Noto Sans Mono CJK SC 与 Source Han Sans SC | 扩展 A、扩展 B、Hangul 音节与 Jamo、兼容汉字、全角形式、半角片假名及若干符号 | SIL OFL 1.1，Copyright 2014–2025 Adobe |
 
-许可全文分别在 [`OFL-1.1-MAPLE.txt`](./OFL-1.1-MAPLE.txt) 与 [`OFL-1.1-NOTO.txt`](./OFL-1.1-NOTO.txt)。两枚字体的 `name` 表 ID 0 都写入了上游署名。图标集自身（Powerline、Font Awesome、Devicons、Seti-UI、Codicons、Material Design Icons 等）各有自己的许可，随 Maple Mono 一并分发。
+许可全文分别在 [`OFL-1.1-MAPLE.txt`](./OFL-1.1-MAPLE.txt) 与 [`OFL-1.1-NOTO.txt`](./OFL-1.1-NOTO.txt)。四枚字体的 `name` 表 ID 0 都写入了上游署名。图标集自身（Powerline、Font Awesome、Devicons、Seti-UI、Codicons、Material Design Icons 等）各有自己的许可，随 Maple Mono 一并分发。
 
 ## 第一步：NF 版
 
@@ -61,6 +61,17 @@ Maple 的连字不是 `liga` 连字表，而是三件套：126 个 type 6 链式
 
 脚本：[`scripts/build_mono_lig.py`](./scripts/build_mono_lig.py)，终检：[`scripts/verify_mono_lig.py`](./scripts/verify_mono_lig.py)，样张：[`scripts/render_ligature_specimen.py`](./scripts/render_ligature_specimen.py)。
 
+## 第四步：Soft 分支（可读性微调）
+
+起于一条读者反馈：`1` 与 `l` 在小字号下难分，圆头中文配方头韩文割裂。没有引入新字体源，只在 Lig 版的 `glyf` 二次轮廓上做两件事。
+
+- **`one` / `l`**：取自 Maple Mono NF CN v7.9，也就是原本搬来中文、假名、框线、NF 图标与连字字形的同一路源。按 `1220 / 600 = 2.03333` 等比缩放，基线 `y = 0` 对齐，字形名不变，GSUB 引用照旧认得；缩放后失效的 hinting 换成空指令。`I`、`0`、`O` 与其余西文一字未动。
+- **Hangul 圆化**：遍历 `U+AC00–D7A3`、`U+1100–11FF`、`U+3130–318F` 共 11,522 个码位对应的 11,521 枚去重字形。先找平切端面（短边 96 到 215 单位、两侧长边至少 2.2 倍且近似反平行、端面与长边垂直），换成向外凸的两段二次贝塞尔半圆帽；再把 65° 到 115° 的 on-curve 直角沿两边回退，以原角点作控制点拉一段二次曲线，凸角切圆、凹角填圆，避开 `ㅅ` 之类的斜笔交叉。`U+115F` 与 `U+1160` 是空 Jamo 填充位，跳过。
+- 圆帽半径由中文圆头的实际几何反推，不是滤镜柔边；笔画骨架、字腔比例与部件位置全部保留。
+- 只改 `glyf` 坐标与 `name` 表；`cmap`、`hmtx`、`maxp`、`GSUB`、`GPOS` 一律不动。
+- 脚本：[`scripts/build_mono_soft.py`](./scripts/build_mono_soft.py)、[`scripts/round_hangul.py`](./scripts/round_hangul.py)、[`scripts/render_soft_specimen.py`](./scripts/render_soft_specimen.py)；实测台账 [`build_soft_report.json`](./build_soft_report.json)，完整说明见 [`SOFT-BRANCH.md`](./SOFT-BRANCH.md)。
+- **授权没有新增一方**：Hangul 仍是对 Adobe OFL 1.1 派生字形的几何修改，`one` / `l` 仍来自 Maple 那一路；两份许可全文照旧随仓库附带，第四枚的 `name` 表同样写入上游署名。
+
 ## 逐项核对过的数字
 
 - Noto Sans Mono CJK SC 的 44,810 个字符码位全部在 Full 版里，缺失 0。
@@ -99,7 +110,7 @@ Three sources. Latin glyphs, original metrics and the 18 existing GSUB lookups c
 
 The NF build adds 32,595 codepoints from Maple to the untouched 603-codepoint base, scaling outlines by `1220 / 600 = 2.03333` and classifying advances as 1220, 2440 or 0; format 12 subtables carry the 6,890 non-BMP icons. The Full build then adds 22,804 more codepoints from two local OFL sources at the same scale, converting CFF cubics to TrueType quadratics, leaving the PUA icon range and all previous advances untouched. Final counts are 33,274 glyphs / 33,198 codepoints and 55,958 glyphs / 56,002 codepoints, with 9,577 glyph slots still free under the 65,535 ceiling.
 
-A third step builds the Lig branch: 126 chain-context lookups, 120 single substitutions and 123 auxiliary glyphs from Maple were mapped by codepoint or copied at the same `2.03333` scale, then appended to the base 18 lookups (264 total) under both `calt` and `liga`. It reaches 56,081 glyphs with zero change to `cmap` or advances. HarfBuzz ligates 24 of 26 sample strings with zero change to total advance; CJK, Hangul, kana and icons are unaffected.
+A fourth step builds the Soft branch without any new source: `one` / `l` come from the same Maple font already used for Chinese and icons, and 11,507 Hangul glyphs are softened geometrically (half-circle caps on flat terminals, quadratic rounding on near-right corners). `cmap`, advances, glyph count and GSUB are unchanged, and no new rights holder is added. A third step builds the Lig branch: 126 chain-context lookups, 120 single substitutions and 123 auxiliary glyphs from Maple were mapped by codepoint or copied at the same `2.03333` scale, then appended to the base 18 lookups (264 total) under both `calt` and `liga`. It reaches 56,081 glyphs with zero change to `cmap` or advances. HarfBuzz ligates 24 of 26 sample strings with zero change to total advance; CJK, Hangul, kana and icons are unaffected.
 
 Verification: all 44,810 Noto character codepoints and all 10,379 Maple PUA icons are present; Extension A, Unified Ideographs, Hangul syllables, jamo, halfwidth kana and CJK punctuation are full. `fc-scan` reports monospaced Regular; HarfBuzz confirms two-cell CJK and one-cell icons. Remaining gaps are upstream coverage (2,109 of Extension B) and Unicode reserved codepoints. The first two builds keep their original 18 lookups and have no programming ligatures by design.
 
