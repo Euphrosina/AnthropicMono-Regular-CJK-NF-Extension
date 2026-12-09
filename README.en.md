@@ -262,7 +262,7 @@ Every link is relative, so a clone stays clickable.
 - [`AnthropicMono-Regular-CJK-NF-Full-Lig-Soft.ttf`](./AnthropicMono-Regular-CJK-NF-Full-Lig-Soft.ttf) — the Soft build, rounded Hangul and redrawn `1` / `l`
 - [`SOFT-BRANCH.md`](./SOFT-BRANCH.md) — the Soft branch, measurements and licensing boundary
 - [`build_soft_report.json`](./build_soft_report.json) — build report for Soft
-- [`specimens/`](./specimens/) — nine styled specimens, two ligature sheets, two Soft sheets and one banner
+- [`specimens/`](./specimens/) — nine styled specimens (banner included), two ligature sheets and two Soft sheets
 - [`SPECIMENS.md`](./SPECIMENS.md) — how each specimen follows the rules
 - [`FONT-NOTICES.md`](./FONT-NOTICES.md) — sources, coverage figures and licensing
 - [`OFL-1.1-MAPLE.txt`](./OFL-1.1-MAPLE.txt) / [`OFL-1.1-NOTO.txt`](./OFL-1.1-NOTO.txt) — both license texts
@@ -328,7 +328,7 @@ git commit -m "Refresh fonts and specimens"
 git push origin main
 ```
 
-For a new release, gather all four fonts, the fourteen images and the license texts into one archive, recompute `SHA256SUMS.txt`, then create a new tag in Releases and attach the assets. The Source code archives GitHub adds automatically are repository snapshots, not the release bundle.
+For a new release, gather all four fonts, the thirteen images and the license texts into one archive, recompute `SHA256SUMS.txt`, then create a new tag in Releases and attach the assets. The Source code archives GitHub adds automatically are repository snapshots, not the release bundle.
 
 Once pushed, glance at the front page to see that the banner and the badges are sitting nicely. That is all.
 

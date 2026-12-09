@@ -233,7 +233,7 @@ def spec_b():
     T(d, LX + 24 * S, by + 100 * S, 'const ok = a => b !== c; // 中文 한글 0O 1lI', 12, REV)
     T(d, LX + 24 * S, by + 150 * S, '无描边、无投影、无渐变，圆帽在浅底下仍是实色', 10, REV)
 
-    footer(d, 'Soft v1.3.0  ·  56,081 字形 / 56,002 码位  ·  264 lookup  ·  10,379 NF 图标  ·  11 张样张在仓库  ·  2026-12-09')
+    footer(d, 'Soft v1.3.0  ·  56,081 字形 / 56,002 码位  ·  264 lookup  ·  10,379 NF 图标  ·  13 张样张在仓库  ·  2026-12-09')
     p = OUT / 'specimen-soft-code-editor.png'
     im.save(p, 'PNG', optimize=True)
     return p

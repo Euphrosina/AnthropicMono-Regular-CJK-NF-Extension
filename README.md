@@ -262,7 +262,7 @@ code { font-feature-settings: "calt" 1, "liga" 1; }
 - [`AnthropicMono-Regular-CJK-NF-Full-Lig-Soft.ttf`](./AnthropicMono-Regular-CJK-NF-Full-Lig-Soft.ttf) —— Soft 版，圆头韩文与重做的 `1` / `l`
 - [`SOFT-BRANCH.md`](./SOFT-BRANCH.md) —— Soft 分支的来路、实测台账与授权边界
 - [`build_soft_report.json`](./build_soft_report.json) —— Soft 分支构建报告
-- [`specimens/`](./specimens/) —— 九张不同风格的样张、两张连字对照图、两张 Soft 对照图与一张仓库头图，共十四张
+- [`specimens/`](./specimens/) —— 九张不同风格的样张（含一张仓库头图）、两张连字对照图与两张 Soft 对照图，共十三张
 - [`SPECIMENS.md`](./SPECIMENS.md) —— 样张按规范逐条落地的记录
 - [`FONT-NOTICES.md`](./FONT-NOTICES.md) —— 字形来源、覆盖数字与授权
 - [`OFL-1.1-MAPLE.txt`](./OFL-1.1-MAPLE.txt) / [`OFL-1.1-NOTO.txt`](./OFL-1.1-NOTO.txt) —— 两份许可全文
@@ -331,7 +331,7 @@ git commit -m "Refresh fonts and specimens"
 git push origin main
 ```
 
-发新的发布包时，把四枚字体、十四张图与许可文本收进整包，重算 `SHA256SUMS.txt`，再到 Releases 里建一个新 tag、挂上资产。GitHub 自动附带的 Source code 压缩包是仓库快照，别和整包拿混。
+发新的发布包时，把四枚字体、十三张图与许可文本收进整包，重算 `SHA256SUMS.txt`，再到 Releases 里建一个新 tag、挂上资产。GitHub 自动附带的 Source code 压缩包是仓库快照，别和整包拿混。
 
 推完回到仓库首页，看一眼头图与徽章有没有好好待着，顺手就好。
 
